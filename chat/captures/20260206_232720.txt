@@ -1,0 +1,63 @@
+I would like to make a utility function in emacs for dired.  There is an application in linux which I like called vym.  But making a new file in vym is cumbersome as it provides a GUI file chooser / file namer and it's slow.  In dired, I could quickly get to a working folder where I want to make a new vym file.  I could then m-x my/dired-create-vym-file.  A simple thing would be to have a blank / template vym file in my home folder /home/dad84.  Then the utility function could just copy that to the working folder.  Let's say the blank vym file is /home/dad84/new.vym.  Lastly the function could launch vym with that new file. 
+
+you might also get ideas from the man page:
+
+VYM(1)                         Mind mapping tool                         VYM(1)
+NAME
+       VYM - View Your Mind
+SYNOPSIS
+       vym [ options ] [ file1 file2 ...  ]
+DESCRIPTION
+       VYM  (View  Your  Mind)  is a tool to generate and manipulate maps which
+       show your thoughts. Such maps can help you to  improve  your  creativity
+       and  effectivity.  You  can  use  them  for time management, to organize
+       tasks, to get an overview over complex contexts, to sort your ideas etc.
+       Some people even think it is fun to work with such maps...
+OPTIONS
+       -b, --batch
+              Batch mode: hide graphical windows
+       -c, --commands
+              Show all available commands
+       -d, --debug
+              Show debugging output
+       -h, --help
+              Show this help text
+       -L, --load
+              Load script
+       -l, --local
+              Run with ressources in current directory. (Only needed for devel‐
+              opment)
+       --locale
+              Override system locale setting to select languag
+       -n, --name <STRING>
+              Set name of this vym instance to STRING.  This is used  to  iden‐
+              tify this instance on DBus.
+       -q, --quit
+              Quit immediatly after start for benchmarking
+       -r, --run <FILE>
+              Run script FILE.
+       -R, --restore
+              Restore last session
+       -s, --shortcuts
+              Show Keyboard shortcuts on start
+       -sl, --shortcutsLaTeX
+              Show Keyboard shortcuts in LaTeX format on start
+       -t --test
+              Test mode, e.g. no autosave and changing of its setting
+       -v, --version
+              Show vym version
+FILES
+       /usr/bin/vym
+              Main Executable
+       $HOME/.config/InSilmaril/vym.conf
+              Configuration file
+       /tmp/vym-XXXXXX
+              Runtime  data for each vym instance, including undo-/redo history
+              and clipboard
+EXIT STATUS
+       0      Successful program execution.
+AUTHOR
+       Uwe Drechsel <vym@insilmaril.de>
+SEE ALSO
+       Main documentation in /usr/share/doc/packages/vym/vym.pdf
+vym                                July 2012                             VYM(1)

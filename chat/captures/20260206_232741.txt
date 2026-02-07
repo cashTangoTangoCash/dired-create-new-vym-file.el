@@ -1,0 +1,1 @@
+Let's allow the user, when prompted for a filename, to optionally hit Enter to take a default new.vym.  Let the prompt message notify the user what they get if they just hit enter to move rapidly ahead.

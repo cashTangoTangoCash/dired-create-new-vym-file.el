@@ -1,0 +1,60 @@
+Here's an Emacs Lisp function that will do exactly what you want:
+
+```elisp
+(defun my/dired-create-vym-file ()
+  "Create a new VYM file in the current dired directory and open it.
+Copies the template file from ~/new.vym and prompts for a new filename."
+  (interactive)
+  (let* ((default-directory (dired-current-directory))
+         (template-file (expand-file-name "~/new.vym"))
+         (new-filename (read-string "VYM filename (without .vym): "))
+         (new-file (expand-file-name 
+                    (concat new-filename 
+                            (if (string-suffix-p ".vym" new-filename) "" ".vym"))
+                    default-directory)))
+    
+    ;; Check if template exists
+    (unless (file-exists-p template-file)
+      (error "Template file %s does not exist" template-file))
+    
+    ;; Check if target file already exists
+    (when (file-exists-p new-file)
+      (unless (y-or-n-p (format "File %s already exists. Overwrite? " new-file))
+        (error "Aborted")))
+    
+    ;; Copy template to new file
+    (copy-file template-file new-file t)
+    (message "Created %s" new-file)
+    
+    ;; Refresh dired buffer to show the new file
+    (revert-buffer)
+    
+    ;; Launch vym with the new file
+    (start-process "vym" nil "vym" new-file)
+    (message "Launched vym with %s" new-file)))
+```
+
+**How to use it:**
+
+1. Add this function to your `.emacs` or `init.el` file
+2. Optionally, bind it to a key in dired mode by adding:
+
+```elisp
+(with-eval-after-load 'dired
+  (define-key dired-mode-map (kbd "C-c v") 'my/dired-create-vym-file))
+```
+
+3. In dired, navigate to your desired folder
+4. Run `M-x my/dired-create-vym-file` (or press `C-c v` if you added the keybinding)
+5. Enter the name for your new file (you can include or omit the `.vym` extension)
+
+**Features:**
+
+- Prompts for a filename (automatically adds `.vym` if you forget)
+- Checks if the template file exists
+- Warns you if the target file already exists
+- Copies the template file
+- Refreshes the dired buffer so you can see the new file
+- Launches vym with the new file in the background
+
+The function uses `start-process` to launch vym asynchronously, so Emacs won't block while vym is running.
