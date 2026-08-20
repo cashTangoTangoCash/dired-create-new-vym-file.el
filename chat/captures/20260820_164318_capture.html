@@ -1,0 +1,63 @@
+<style>table{border-collapse:collapse;width:100%;margin:1em 0;}th,td{border:1px solid #ccc;padding:8px;text-align:left;}th{background-color:#f8f8f8;}</style>
+<h1>RESPONSE 1</h1>
+<p><strong><a href="20260820_164311_capture.html">← Previous</a> | <a href="../full_transcript.html">Full Index</a> | <a href="20260820_164323_capture.html">Next →</a></strong></p>
+<hr />
+<p>Here's an Emacs Lisp function that will do exactly what you want:</p>
+<pre><code class="language-elisp">(defun my/dired-create-vym-file ()
+  &quot;Create a new VYM file in the current dired directory and open it.
+Copies the template file from ~/new.vym and prompts for a new filename.&quot;
+  (interactive)
+  (let* ((default-directory (dired-current-directory))
+         (template-file (expand-file-name &quot;~/new.vym&quot;))
+         (new-filename (read-string &quot;VYM filename (without .vym): &quot;))
+         (new-file (expand-file-name 
+                    (concat new-filename 
+                            (if (string-suffix-p &quot;.vym&quot; new-filename) &quot;&quot; &quot;.vym&quot;))
+                    default-directory)))
+    
+    ;; Check if template exists
+    (unless (file-exists-p template-file)
+      (error &quot;Template file %s does not exist&quot; template-file))
+    
+    ;; Check if target file already exists
+    (when (file-exists-p new-file)
+      (unless (y-or-n-p (format &quot;File %s already exists. Overwrite? &quot; new-file))
+        (error &quot;Aborted&quot;)))
+    
+    ;; Copy template to new file
+    (copy-file template-file new-file t)
+    (message &quot;Created %s&quot; new-file)
+    
+    ;; Refresh dired buffer to show the new file
+    (revert-buffer)
+    
+    ;; Launch vym with the new file
+    (start-process &quot;vym&quot; nil &quot;vym&quot; new-file)
+    (message &quot;Launched vym with %s&quot; new-file)))
+</code></pre>
+<p><strong>How to use it:</strong></p>
+<ol>
+<li>Add this function to your <code>.emacs</code> or <code>init.el</code> file</li>
+<li>Optionally, bind it to a key in dired mode by adding:</li>
+</ol>
+<pre><code class="language-elisp">(with-eval-after-load 'dired
+  (define-key dired-mode-map (kbd &quot;C-c v&quot;) 'my/dired-create-vym-file))
+</code></pre>
+<ol start="3">
+<li>In dired, navigate to your desired folder</li>
+<li>Run <code>M-x my/dired-create-vym-file</code> (or press <code>C-c v</code> if you added the keybinding)</li>
+<li>Enter the name for your new file (you can include or omit the <code>.vym</code> extension)</li>
+</ol>
+<p><strong>Features:</strong></p>
+<ul>
+<li>Prompts for a filename (automatically adds <code>.vym</code> if you forget)</li>
+<li>Checks if the template file exists</li>
+<li>Warns you if the target file already exists</li>
+<li>Copies the template file</li>
+<li>Refreshes the dired buffer so you can see the new file</li>
+<li>Launches vym with the new file in the background</li>
+</ul>
+<p>The function uses <code>start-process</code> to launch vym asynchronously, so Emacs won't block while vym is running.</p>
+<hr />
+<p><strong><a href="20260820_164311_capture.html">← Previous</a> | <a href="../full_transcript.html">Full Index</a> | <a href="20260820_164323_capture.html">Next →</a></strong></p>
+<p>Edit: (find-file &quot;/home/dad84/Documents/2026/20260206-dired-create-new-vym-file/chat/captures/20260820_164318_capture.md&quot;)</p>
