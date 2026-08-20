@@ -4,7 +4,11 @@ Quickly create new [VYM (View Your Mind)](http://www.insilmaril.de/vym/) mind ma
 
 ## What it does
 
-VYM's GUI file chooser is slow. This lets you create new VYM files instantly from dired using a template file - just press Enter for the default name or type a custom one. VYM launches automatically.
+VYM's GUI file chooser is slow. This lets you create new VYM files
+instantly from dired using a template file. Type a name naturally with
+spaces (e.g. `project ideas`) and it's automatically converted to
+`project-ideas.vym` - or just press Enter for the default name. VYM
+launches automatically.
 
 ## Quick start
 
@@ -14,7 +18,10 @@ VYM's GUI file chooser is slow. This lets you create new VYM files instantly fro
 
 ## Need help setting it up?
 
-**The easiest way**: Copy this README and the `.el` file into Claude, ChatGPT, or your preferred LLM and ask it to help you set it up for your specific Emacs configuration. It can walk you through exactly what to do.
+**The easiest way**: Copy this README and the `.el` file into Claude,
+ChatGPT, or your preferred LLM and ask it to help you set it up for
+your specific Emacs configuration. It can walk you through exactly
+what to do.
 
 ## Requirements
 

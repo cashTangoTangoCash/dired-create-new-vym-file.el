@@ -1,0 +1,52 @@
+<style>table{border-collapse:collapse;width:100%;margin:1em 0;}th,td{border:1px solid #ccc;padding:8px;text-align:left;}th{background-color:#f8f8f8;}</style>
+<h1>RESPONSE 3</h1>
+<p><strong><a href="20260820_165336_capture.html">← Previous</a> | <a href="../full_transcript.html">Full Index</a> | End →</strong></p>
+<hr />
+<p>Here's the updated function with space-to-dash conversion:</p>
+<pre><code class="language-elisp">(defun my/dired-create-vym-file ()
+  &quot;Create a new VYM file in the current dired directory and open it.
+Copies the template file from ~/new.vym and prompts for a new filename.
+Spaces in the entered name are converted to dashes.
+Press Enter to use default filename 'new.vym'.&quot;
+  (interactive)
+  (let* ((default-directory (dired-current-directory))
+         (template-file (expand-file-name &quot;~/new.vym&quot;))
+         (default-name &quot;new.vym&quot;)
+         (raw-input (read-string 
+                     (format &quot;VYM filename (default: %s): &quot; default-name)
+                     nil nil default-name))
+         (dashed-name (replace-regexp-in-string &quot; &quot; &quot;-&quot; raw-input))
+         (new-filename (if (string-suffix-p &quot;.vym&quot; dashed-name)
+                            dashed-name
+                          (concat dashed-name &quot;.vym&quot;)))
+         (new-file (expand-file-name new-filename default-directory)))
+    
+    ;; Check if template exists
+    (unless (file-exists-p template-file)
+      (error &quot;Template file %s does not exist&quot; template-file))
+    
+    ;; Check if target file already exists
+    (when (file-exists-p new-file)
+      (unless (y-or-n-p (format &quot;File %s already exists. Overwrite? &quot; new-file))
+        (error &quot;Aborted&quot;)))
+    
+    ;; Copy template to new file
+    (copy-file template-file new-file t)
+    (message &quot;Created %s&quot; new-file)
+    
+    ;; Refresh dired buffer to show the new file
+    (revert-buffer)
+    
+    ;; Launch vym with the new file
+    (start-process &quot;vym&quot; nil &quot;vym&quot; new-file)
+    (message &quot;Launched vym with %s&quot; new-file)))
+</code></pre>
+<p><strong>What changed:</strong></p>
+<ul>
+<li>Added <code>dashed-name</code> which replaces all spaces with dashes using <code>replace-regexp-in-string</code></li>
+<li>The <code>.vym</code> suffix check now happens on the dashed version</li>
+</ul>
+<p>So now if you type <code>my project ideas</code>, it becomes <code>my-project-ideas.vym</code>. If you type <code>my project ideas.vym</code>, it becomes <code>my-project-ideas.vym</code> too (spaces before the extension get dashed as well, which is what you want since you're typing the whole thing naturally).</p>
+<hr />
+<p><strong><a href="20260820_165336_capture.html">← Previous</a> | <a href="../full_transcript.html">Full Index</a> | End →</strong></p>
+<p>Edit: (find-file &quot;/home/dad84/Documents/2026/20260206-dired-create-new-vym-file/chat/captures/20260820_165341_capture.md&quot;)</p>

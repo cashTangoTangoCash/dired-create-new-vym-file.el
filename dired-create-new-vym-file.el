@@ -1,18 +1,20 @@
 (defun my/dired-create-vym-file ()
   "Create a new VYM file in the current dired directory and open it.
 Copies the template file from ~/new.vym and prompts for a new filename.
+Spaces in the entered name are converted to dashes.
 Press Enter to use default filename 'new.vym'."
   (interactive)
   (let* ((default-directory (dired-current-directory))
          (template-file (expand-file-name "~/new.vym"))
          (default-name "new.vym")
-         (new-filename (read-string 
-                        (format "VYM filename (default: %s): " default-name)
-                        nil nil default-name))
-         (new-file (expand-file-name 
-                    (concat new-filename 
-                            (if (string-suffix-p ".vym" new-filename) "" ".vym"))
-                    default-directory)))
+         (raw-input (read-string 
+                     (format "VYM filename (default: %s): " default-name)
+                     nil nil default-name))
+         (dashed-name (replace-regexp-in-string " " "-" raw-input))
+         (new-filename (if (string-suffix-p ".vym" dashed-name)
+                            dashed-name
+                          (concat dashed-name ".vym")))
+         (new-file (expand-file-name new-filename default-directory)))
     
     ;; Check if template exists
     (unless (file-exists-p template-file)
